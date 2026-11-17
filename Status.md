@@ -1,0 +1,82 @@
+# Client status
+
+What works in the XIVLegacy client today, as of **2026-11-16**. "Works" means it was played in the client against [XIVLegacy Server](https://github.com/tagban/xivlegacy-server). Game content (quests, recipes, gear, zones by server data) is tracked on the server wiki's [Status page](https://github.com/tagban/xivlegacy-server/wiki/Status); this page is about the client program itself.
+
+✅ Works · 🔧 Works with a known issue · ❌ Not working · ⬜ Not tested yet
+
+## Platforms
+
+| | Status | Notes |
+|---|---|---|
+| macOS (Apple Silicon, macOS 13+) | ✅ | Main platform. Draws with Metal. Signed and notarized. macOS 27 supported since 0.1.21. |
+| Windows | 🔧 | Draws with Direct3D 12 or Vulkan (through wgpu). Works, but macOS gets fixes and tuning first for now. Not code-signed yet. |
+| Linux | ❌ | Not yet. The Windows client's Vulkan graphics are the groundwork for it. |
+| Steam Deck / controllers | 🔧 | Controller play and the bug-report stick combo work. Full controller-first testing is still to come. |
+
+## The game in the client
+
+| Area | Status | Notes |
+|---|---|---|
+| Setup from archive.org or your own disc and patches | ✅ | Builds a checked 1.23b install (188,697 files). |
+| Login, character list, character creation | ✅ | Faster login since #1. |
+| Zones | ✅ | The zone sweep loaded every real zone. Of 111 server zone entries, 81 load and play, 4 crashed until their server fix ([server #294](https://github.com/tagban/xivlegacy-server/pull/294)), and 24 are placeholders with no map. Most zones load in 3-7 s and use 400-600 MB. Per-zone results: [Status-Zones](https://github.com/tagban/xivlegacy-server/wiki/Status-Zones). |
+| Frame rate | ✅ | About 60 fps standing still in every zone tested (Apple Silicon). In busy towns the engine went from 21 to 35 fps in October. |
+| Movement and camera | ✅ | Smoother motion and a steady mouse camera (#6, #10, #13). Knockback slides the player instead of a warp fade (#23). |
+| Combat, battle log | ✅ | Battle messages have their own log tab (#2). Timed duties show a countdown (#22). |
+| Quests, cutscenes, dialogue | ✅ | 252 of 285 quests played through in the client. |
+| Crafting and gathering windows | ✅ | Over 3,800 recipes crafted in the client so far, by an automated sweep. |
+| Character window stats | 🔧 | Gear bonuses show in the Attributes window once [server #292](https://github.com/tagban/xivlegacy-server/pull/292) is merged (100 of 100 pieces checked in the client). |
+| Chat, hotbar | ✅ | More solid chat window, profanity filter off, action bar visible outside active mode (#16, #18). |
+| Sound and music | 🔧 | Plays in most zones. A zone-in crash in the sound filter is fixed in #27; it still needs a run in a fresh release. |
+| Bug reports from the game | ✅ | Ctrl+F12, or both sticks held for a second, sends a screenshot and logs to the server (#5). |
+
+## Stability fixes
+
+| Fix | PR | Released in |
+|---|---|---|
+| Lua script errors no longer close the game | #15 | 0.1.22 |
+| No more running out of memory after many zone changes (Waking Sands crash) | #17, #20 | 0.1.23 |
+| The client leaves the world when the server stops answering, instead of freezing | #21 | not released yet |
+| Crash when an actor was deleted (a translation bug overwrote type names) | #24 | not released yet |
+| Actor lookup by id ignores freed actors | #25 | not released yet |
+| Camera lookup only counts a live character | #26 | not released yet |
+| Zone-in crash in the sound filter | #27 | not released yet |
+
+The last release is **0.1.23** (2026-11-03). Fixes #21 and #24-#27 are merged and will ship in the next release.
+
+## Known issues
+
+| Issue | Status |
+|---|---|
+| Peasants Ward loads, but the world around its NPCs renders black | ❌ under investigation |
+| The Cieldalaes has no sound (the zone has no music set) | 🔧 server data |
+| Two rare crashes (a null read at ca2f90 and a pure virtual call) | 🔧 seen once each, not reproduced |
+| Sound clamp (#27) not yet tried in a fresh release | ⬜ |
+
+## All client changes
+
+| PR | Change | Merged |
+|---|---|---|
+| #1 | Faster login and loading | 2026-10-27 |
+| #2 | Battle messages in a tab of the main log window | 2026-10-28 |
+| #3 | Keep the log of a game that closed right after starting | 2026-10-28 |
+| #4 | Snappier windows: load at full speed after a tap | 2026-10-28 |
+| #5 | Bug-report key: Ctrl+F12 or both sticks held | 2026-10-28 |
+| #6 | Steadier mouse camera | 2026-10-28 |
+| #8 | The "A Word to Our Players" box in XIVLegacy's words | 2026-10-28 |
+| #10 | Steady mouse camera during a drag | 2026-10-29 |
+| #13 | 0.1.20: smoother motion, faster engine | 2026-10-29 |
+| #14 | macOS 27 support (0.1.21) | 2026-10-29 |
+| #15 | Survive Lua script errors | 2026-10-30 |
+| #16 | Action bar shown outside active mode | 2026-11-02 |
+| #17, #20 | No more running out of memory after zone changes (0.1.23) | 2026-11-03 |
+| #18, #19 | Solid chat window, profanity filter off (0.1.22) | 2026-11-03 |
+| #21 | Leave the world when the server stops answering | 2026-11-08 |
+| #22 | Countdown for timed duties | 2026-11-07 |
+| #23 | Knockback slides the player | 2026-11-07 |
+| #24 | Actor-delete crash fix | 2026-11-08 |
+| #25 | Guard the actor lookup against freed actors | 2026-11-09 |
+| #26 | Camera lookup fix | 2026-11-13 |
+| #27 | Sound filter zone-in crash fix | 2026-11-14 |
+
+Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
