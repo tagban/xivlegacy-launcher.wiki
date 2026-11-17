@@ -9,7 +9,7 @@ What works in the XIVLegacy client today, as of **2026-11-17**. "Works" means it
 | | Status | Notes |
 |---|---|---|
 | macOS (Apple Silicon, macOS 13+) | ✅ | Main platform. Draws with Metal. Signed and notarized. macOS 27 supported since 0.1.21. |
-| Windows | ✅ | Draws with Direct3D 12 or Vulkan (through wgpu). Runs well. Not code-signed yet. |
+| Windows | 🔧 | Draws with Direct3D 12 or Vulkan (through wgpu). Works; lags on some machines, which is being measured. Not code-signed yet. |
 | Linux | ⬜ | Not tested yet: we need a Linux machine to test on. The Windows client's Vulkan graphics are the groundwork for it. |
 | Steam Deck / controllers | 🔧 | Controller play and the bug-report stick combo work. Full controller-first testing is still to come. |
 
