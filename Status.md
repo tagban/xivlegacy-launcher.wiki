@@ -1,6 +1,6 @@
 # Client status
 
-What works in the XIVLegacy client today, as of **2026-11-16**. "Works" means it was played in the client against [XIVLegacy Server](https://github.com/tagban/xivlegacy-server). Game content (quests, recipes, gear, zones by server data) is tracked on the server wiki's [Status page](https://github.com/tagban/xivlegacy-server/wiki/Status); this page is about the client program itself.
+What works in the XIVLegacy client today, as of **2026-11-17**. "Works" means it was played in the client against [XIVLegacy Server](https://github.com/tagban/xivlegacy-server). Game content (quests, recipes, gear, zones by server data) is tracked on the server wiki's [Status page](https://github.com/tagban/xivlegacy-server/wiki/Status); this page is about the client program itself.
 
 ✅ Works · 🔧 Works with a known issue · ❌ Not working · ⬜ Not tested yet
 
@@ -9,8 +9,8 @@ What works in the XIVLegacy client today, as of **2026-11-16**. "Works" means it
 | | Status | Notes |
 |---|---|---|
 | macOS (Apple Silicon, macOS 13+) | ✅ | Main platform. Draws with Metal. Signed and notarized. macOS 27 supported since 0.1.21. |
-| Windows | 🔧 | Draws with Direct3D 12 or Vulkan (through wgpu). Works, but macOS gets fixes and tuning first for now. Not code-signed yet. |
-| Linux | ❌ | Not yet. The Windows client's Vulkan graphics are the groundwork for it. |
+| Windows | ✅ | Draws with Direct3D 12 or Vulkan (through wgpu). Runs well. Not code-signed yet. |
+| Linux | ⬜ | Not tested yet: we need a Linux machine to test on. The Windows client's Vulkan graphics are the groundwork for it. |
 | Steam Deck / controllers | 🔧 | Controller play and the bug-report stick combo work. Full controller-first testing is still to come. |
 
 ## The game in the client
@@ -19,13 +19,13 @@ What works in the XIVLegacy client today, as of **2026-11-16**. "Works" means it
 |---|---|---|
 | Setup from archive.org or your own disc and patches | ✅ | Builds a checked 1.23b install (188,697 files). |
 | Login, character list, character creation | ✅ | Faster login since [#1](https://github.com/tagban/xivlegacy-launcher/pull/1). |
-| Zones | ✅ | The zone sweep loaded every real zone. Of 111 server zone entries, 81 load and play, 4 crashed until their server fix ([server #294](https://github.com/tagban/xivlegacy-server/pull/294)), and 24 are placeholders with no map. Most zones load in 3-7 s and use 400-600 MB. Per-zone results: [Status-Zones](https://github.com/tagban/xivlegacy-server/wiki/Status-Zones). |
+| Zones | ✅ | The zone sweep loaded every real zone. Of 111 server zone entries, 85 load and play (4 of them since [server #294](https://github.com/tagban/xivlegacy-server/pull/294)), and 24 are placeholders with no map, which the server now refuses ([server #295](https://github.com/tagban/xivlegacy-server/pull/295)). Most zones load in 3-7 s and use 400-600 MB. Per-zone results: [Status-Zones](https://github.com/tagban/xivlegacy-server/wiki/Status-Zones). |
 | Frame rate | ✅ | About 60 fps standing still in every zone tested (Apple Silicon). In busy towns the engine went from 21 to 35 fps in October. |
 | Movement and camera | ✅ | Smoother motion and a steady mouse camera ([#6](https://github.com/tagban/xivlegacy-launcher/pull/6), [#10](https://github.com/tagban/xivlegacy-launcher/pull/10), [#13](https://github.com/tagban/xivlegacy-launcher/pull/13)). Knockback slides the player instead of a warp fade ([#23](https://github.com/tagban/xivlegacy-launcher/pull/23)). |
 | Combat, battle log | ✅ | Battle messages have their own log tab ([#2](https://github.com/tagban/xivlegacy-launcher/pull/2)). Timed duties show a countdown ([#22](https://github.com/tagban/xivlegacy-launcher/pull/22)). |
-| Quests, cutscenes, dialogue | ✅ | 252 of 285 quests played through in the client. |
-| Crafting and gathering windows | ✅ | Over 3,800 recipes crafted in the client so far, by an automated sweep. |
-| Character window stats | 🔧 | Gear bonuses show in the Attributes window once [server #292](https://github.com/tagban/xivlegacy-server/pull/292) is merged (100 of 100 pieces checked in the client). |
+| Quests, cutscenes, dialogue | ✅ | 267 of 281 quests played through in the client. |
+| Crafting and gathering windows | ✅ | All 5,384 recipes crafted in the client by an automated sweep. |
+| Character window stats | ✅ | Gear bonuses show in the Attributes window ([server #292](https://github.com/tagban/xivlegacy-server/pull/292); 100 of 100 pieces checked in the client). |
 | Chat, hotbar | ✅ | More solid chat window, profanity filter off, action bar visible outside active mode ([#16](https://github.com/tagban/xivlegacy-launcher/pull/16), [#18](https://github.com/tagban/xivlegacy-launcher/pull/18)). |
 | Sound and music | 🔧 | Plays in most zones. A zone-in crash in the sound filter is fixed in [#27](https://github.com/tagban/xivlegacy-launcher/pull/27); it still needs a run in a fresh release. |
 | Bug reports from the game | ✅ | Ctrl+F12, or both sticks held for a second, sends a screenshot and logs to the server ([#5](https://github.com/tagban/xivlegacy-launcher/pull/5)). |
