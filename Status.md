@@ -42,6 +42,8 @@ What works in the XIVLegacy client today, as of **2026-11-18**. "Works" means it
 | Camera lookup only counts a live character (also stops the camera flipping on the Ul'dah stairs) | [#26](https://github.com/tagban/xivlegacy-launcher/pull/26) | 0.1.24 |
 | Zone-in crash in the sound filter | [#27](https://github.com/tagban/xivlegacy-launcher/pull/27) | 0.1.24 |
 | The game no longer closes at startup when a controller is plugged in (Windows) | [#32](https://github.com/tagban/xivlegacy-launcher/pull/32) | 0.1.24 |
+| The camera no longer stops while you keep running, then swings back and turns you (Windows, Ul'dah near Dural Tharal) | [#39](https://github.com/tagban/xivlegacy-launcher/pull/39) | 0.1.27 |
+| The Monster Mode camera no longer calls into the game for a normal character body | [#38](https://github.com/tagban/xivlegacy-launcher/pull/38) | 0.1.27 |
 
 The last release is **0.1.26** (2026-11-18): Windows can build the game again (0.1.24 and 0.1.25 failed with "undefined symbol: rt_hook_actor_lookup" when building the game on a player's PC). Before it, 0.1.25 added the Monster Points shop window and 0.1.24 carried the stability fixes above. The macOS downloads follow shortly (waiting on Apple notarization).
 
@@ -53,6 +55,7 @@ The last release is **0.1.26** (2026-11-18): Windows can build the game again (0
 | The Cieldalaes has no sound (the zone has no music set) | 🔧 server data |
 | Two rare crashes (a null read at ca2f90 and a pure virtual call) | 🔧 seen once each, not reproduced |
 | Sound clamp ([#27](https://github.com/tagban/xivlegacy-launcher/pull/27)) not yet tried in a release build (0.1.24) | ⬜ |
+| Camera stop fix ([#39](https://github.com/tagban/xivlegacy-launcher/pull/39)) not yet tried on Windows (0.1.27) | ⬜ |
 
 ## All client changes
 
@@ -86,5 +89,7 @@ The last release is **0.1.26** (2026-11-18): Windows can build the game again (0
 | [#35](https://github.com/tagban/xivlegacy-launcher/pull/35) | Release 0.1.25 | 2026-11-18 |
 | [#36](https://github.com/tagban/xivlegacy-launcher/pull/36) | Windows: the launcher's game build includes the actor-lookup and camera-follow hooks, so the game links again on players' PCs (broken since 0.1.24); a test now catches a missing hook; released in 0.1.26 | 2026-11-18 |
 | [#37](https://github.com/tagban/xivlegacy-launcher/pull/37) | Release 0.1.26 | 2026-11-18 |
+| [#38](https://github.com/tagban/xivlegacy-launcher/pull/38) | Monster Mode camera: no calls into the game for a normal character body; `XIVLEGACY_ACTORLOOKUP=0` switches the camera's actor lookup check off (for testing); in 0.1.27 | 2026-11-18 |
+| [#39](https://github.com/tagban/xivlegacy-launcher/pull/39) | Camera: the "is something locked on?" test uses the same checked lookup as the camera, so the camera no longer gets stuck in lock-on mode with nothing to follow (Windows camera stopping near Dural Tharal); in 0.1.27 | 2026-11-18 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
