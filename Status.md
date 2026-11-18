@@ -1,6 +1,6 @@
 # Client status
 
-What works in the XIVLegacy client today, as of **2026-11-17**. "Works" means it was played in the client against [XIVLegacy Server](https://github.com/tagban/xivlegacy-server). Game content (quests, recipes, gear, zones by server data) is tracked on the server wiki's [Status page](https://github.com/tagban/xivlegacy-server/wiki/Status); this page is about the client program itself.
+What works in the XIVLegacy client today, as of **2026-11-18**. "Works" means it was played in the client against [XIVLegacy Server](https://github.com/tagban/xivlegacy-server). Game content (quests, recipes, gear, zones by server data) is tracked on the server wiki's [Status page](https://github.com/tagban/xivlegacy-server/wiki/Status); this page is about the client program itself.
 
 ✅ Works · 🔧 Works with a known issue · ❌ Not working · ⬜ Not tested yet
 
@@ -27,7 +27,7 @@ What works in the XIVLegacy client today, as of **2026-11-17**. "Works" means it
 | Crafting and gathering windows | ✅ | All 5,384 recipes crafted in the client by an automated sweep. |
 | Character window stats | ✅ | Gear bonuses show in the Attributes window ([server #292](https://github.com/tagban/xivlegacy-server/pull/292); 100 of 100 pieces checked in the client). |
 | Chat, hotbar | ✅ | More solid chat window, profanity filter off, action bar visible outside active mode ([#16](https://github.com/tagban/xivlegacy-launcher/pull/16), [#18](https://github.com/tagban/xivlegacy-launcher/pull/18)). |
-| Sound and music | 🔧 | Plays in most zones. A zone-in crash in the sound filter is fixed in [#27](https://github.com/tagban/xivlegacy-launcher/pull/27); it still needs a run in a fresh release. |
+| Sound and music | 🔧 | Plays in most zones. A zone-in crash in the sound filter is fixed in [#27](https://github.com/tagban/xivlegacy-launcher/pull/27); released in 0.1.24. |
 | Bug reports from the game | ✅ | Ctrl+F12, or both sticks held for a second, sends a screenshot and logs to the server ([#5](https://github.com/tagban/xivlegacy-launcher/pull/5)). |
 
 ## Stability fixes
@@ -36,13 +36,14 @@ What works in the XIVLegacy client today, as of **2026-11-17**. "Works" means it
 |---|---|---|
 | Lua script errors no longer close the game | [#15](https://github.com/tagban/xivlegacy-launcher/pull/15) | 0.1.22 |
 | No more running out of memory after many zone changes (Waking Sands crash) | [#17](https://github.com/tagban/xivlegacy-launcher/pull/17), [#20](https://github.com/tagban/xivlegacy-launcher/pull/20) | 0.1.23 |
-| The client leaves the world when the server stops answering, instead of freezing | [#21](https://github.com/tagban/xivlegacy-launcher/pull/21) | not released yet |
-| Crash when an actor was deleted (a translation bug overwrote type names) | [#24](https://github.com/tagban/xivlegacy-launcher/pull/24) | not released yet |
-| Actor lookup by id ignores freed actors | [#25](https://github.com/tagban/xivlegacy-launcher/pull/25) | not released yet |
-| Camera lookup only counts a live character | [#26](https://github.com/tagban/xivlegacy-launcher/pull/26) | not released yet |
-| Zone-in crash in the sound filter | [#27](https://github.com/tagban/xivlegacy-launcher/pull/27) | not released yet |
+| The client leaves the world when the server stops answering, instead of freezing | [#21](https://github.com/tagban/xivlegacy-launcher/pull/21) | 0.1.24 |
+| Crash when an actor was deleted (a translation bug overwrote type names) | [#24](https://github.com/tagban/xivlegacy-launcher/pull/24) | 0.1.24 |
+| Actor lookup by id ignores freed actors | [#25](https://github.com/tagban/xivlegacy-launcher/pull/25) | 0.1.24 |
+| Camera lookup only counts a live character (also stops the camera flipping on the Ul'dah stairs) | [#26](https://github.com/tagban/xivlegacy-launcher/pull/26) | 0.1.24 |
+| Zone-in crash in the sound filter | [#27](https://github.com/tagban/xivlegacy-launcher/pull/27) | 0.1.24 |
+| The game no longer closes at startup when a controller is plugged in (Windows) | [#32](https://github.com/tagban/xivlegacy-launcher/pull/32) | 0.1.24 |
 
-The last release is **0.1.23** (2026-11-03). Fixes [#21](https://github.com/tagban/xivlegacy-launcher/pull/21) and [#24](https://github.com/tagban/xivlegacy-launcher/pull/24)-[#27](https://github.com/tagban/xivlegacy-launcher/pull/27) are merged and will ship in the next release.
+The last release is **0.1.24** (2026-11-18). The Windows download is out; the macOS download follows shortly (waiting on Apple notarization).
 
 ## Known issues
 
@@ -51,7 +52,7 @@ The last release is **0.1.23** (2026-11-03). Fixes [#21](https://github.com/tagb
 | Peasants Ward loads, but the world around its NPCs renders black | ❌ under investigation |
 | The Cieldalaes has no sound (the zone has no music set) | 🔧 server data |
 | Two rare crashes (a null read at ca2f90 and a pure virtual call) | 🔧 seen once each, not reproduced |
-| Sound clamp ([#27](https://github.com/tagban/xivlegacy-launcher/pull/27)) not yet tried in a fresh release | ⬜ |
+| Sound clamp ([#27](https://github.com/tagban/xivlegacy-launcher/pull/27)) not yet tried in a release build (0.1.24) | ⬜ |
 
 ## All client changes
 
@@ -79,5 +80,7 @@ The last release is **0.1.23** (2026-11-03). Fixes [#21](https://github.com/tagb
 | [#26](https://github.com/tagban/xivlegacy-launcher/pull/26) | Camera lookup fix | 2026-11-13 |
 | [#27](https://github.com/tagban/xivlegacy-launcher/pull/27) | Sound filter zone-in crash fix | 2026-11-14 |
 | [#28](https://github.com/tagban/xivlegacy-launcher/pull/28) | Monster Mode: the camera scales to the monster body, and monster moves show icons on the hotbar in place of "Undefined" | 2026-11-17 |
+| [#32](https://github.com/tagban/xivlegacy-launcher/pull/32) | A controller plugged in at startup no longer closes the game | 2026-11-18 |
+| [#33](https://github.com/tagban/xivlegacy-launcher/pull/33) | Release 0.1.24 | 2026-11-18 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
