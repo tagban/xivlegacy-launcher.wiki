@@ -82,5 +82,6 @@ The last release is **0.1.24** (2026-11-18). The Windows download is out; the ma
 | [#28](https://github.com/tagban/xivlegacy-launcher/pull/28) | Monster Mode: the camera scales to the monster body, and monster moves show icons on the hotbar in place of "Undefined" | 2026-11-17 |
 | [#32](https://github.com/tagban/xivlegacy-launcher/pull/32) | A controller plugged in at startup no longer closes the game | 2026-11-18 |
 | [#33](https://github.com/tagban/xivlegacy-launcher/pull/33) | Release 0.1.24 | 2026-11-18 |
+| [#34](https://github.com/tagban/xivlegacy-launcher/pull/34) | Monster Mode: the Monster Points shop window lists the monster vendors' goods (with the server's monstermode module on) | 2026-11-18 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
