@@ -78,5 +78,6 @@ The last release is **0.1.23** (2026-11-03). Fixes [#21](https://github.com/tagb
 | [#25](https://github.com/tagban/xivlegacy-launcher/pull/25) | Guard the actor lookup against freed actors | 2026-11-09 |
 | [#26](https://github.com/tagban/xivlegacy-launcher/pull/26) | Camera lookup fix | 2026-11-13 |
 | [#27](https://github.com/tagban/xivlegacy-launcher/pull/27) | Sound filter zone-in crash fix | 2026-11-14 |
+| [#28](https://github.com/tagban/xivlegacy-launcher/pull/28) | Monster Mode: the camera scales to the monster body, and monster moves show icons on the hotbar in place of "Undefined" | 2026-11-17 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
