@@ -43,7 +43,7 @@ What works in the XIVLegacy client today, as of **2026-11-18**. "Works" means it
 | Zone-in crash in the sound filter | [#27](https://github.com/tagban/xivlegacy-launcher/pull/27) | 0.1.24 |
 | The game no longer closes at startup when a controller is plugged in (Windows) | [#32](https://github.com/tagban/xivlegacy-launcher/pull/32) | 0.1.24 |
 
-The last release is **0.1.25** (2026-11-18): the Monster Points shop window. Before it, 0.1.24 (2026-11-18) carried the stability fixes above. The Windows downloads are out; the macOS downloads follow shortly (waiting on Apple notarization).
+The last release is **0.1.26** (2026-11-18): Windows can build the game again (0.1.24 and 0.1.25 failed with "undefined symbol: rt_hook_actor_lookup" when building the game on a player's PC). Before it, 0.1.25 added the Monster Points shop window and 0.1.24 carried the stability fixes above. The macOS downloads follow shortly (waiting on Apple notarization).
 
 ## Known issues
 
@@ -84,5 +84,7 @@ The last release is **0.1.25** (2026-11-18): the Monster Points shop window. Bef
 | [#33](https://github.com/tagban/xivlegacy-launcher/pull/33) | Release 0.1.24 | 2026-11-18 |
 | [#34](https://github.com/tagban/xivlegacy-launcher/pull/34) | Monster Mode: the Monster Points shop window lists the monster vendors' goods (with the server's monstermode module on); released in 0.1.25 | 2026-11-18 |
 | [#35](https://github.com/tagban/xivlegacy-launcher/pull/35) | Release 0.1.25 | 2026-11-18 |
+| [#36](https://github.com/tagban/xivlegacy-launcher/pull/36) | Windows: the launcher's game build includes the actor-lookup and camera-follow hooks, so the game links again on players' PCs (broken since 0.1.24); a test now catches a missing hook; released in 0.1.26 | 2026-11-18 |
+| [#37](https://github.com/tagban/xivlegacy-launcher/pull/37) | Release 0.1.26 | 2026-11-18 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
