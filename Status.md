@@ -9,7 +9,7 @@ What works in the XIVLegacy client today, as of **2026-11-19**. "Works" means it
 | | Status | Notes |
 |---|---|---|
 | macOS (Apple Silicon, macOS 13+) | ✅ | Main platform. Draws with Metal. Signed and notarized. macOS 27 supported since 0.1.21. |
-| Windows | 🔧 | Draws with Direct3D 12 or Vulkan (through wgpu). Works; lags on some machines, which is being measured. Not code-signed yet. |
+| Windows | 🔧 | Draws with Direct3D 12 or Vulkan (through wgpu). Works; lags on some machines. Speed changes for this are in 0.1.29 ([#31](https://github.com/tagban/xivlegacy-launcher/pull/31)), and Windows players' speed test reports will set their defaults. Not code-signed yet. |
 | Linux | ⬜ | Not tested yet: we need a Linux machine to test on. The Windows client's Vulkan graphics are the groundwork for it. |
 | Steam Deck / controllers | 🔧 | Controller play and the bug-report stick combo work. Full controller-first testing is still to come. |
 
@@ -29,7 +29,7 @@ What works in the XIVLegacy client today, as of **2026-11-19**. "Works" means it
 | Chat, hotbar | ✅ | More solid chat window, profanity filter off, action bar visible outside active mode ([#16](https://github.com/tagban/xivlegacy-launcher/pull/16), [#18](https://github.com/tagban/xivlegacy-launcher/pull/18)). |
 | Sound and music | 🔧 | Plays in most zones. A zone-in crash in the sound filter is fixed in [#27](https://github.com/tagban/xivlegacy-launcher/pull/27); released in 0.1.24. |
 | Bug reports from the game | ✅ | Ctrl+F12, or both sticks held for a second, sends a screenshot and logs to the server ([#5](https://github.com/tagban/xivlegacy-launcher/pull/5)). |
-| Launcher Settings and launch profiles | 🔧 | **Settings…** (or Start on a gamepad) sets sound and volume, resolution, window / borderless / full screen, VSync, the graphics API (Windows) and the test switches before Join. A drop-down beside Join picks Speed test A–G for one Join and tags the bug report `!bug speed X`. Tested on macOS; not clicked on Windows yet ([#41](https://github.com/tagban/xivlegacy-launcher/pull/41), 0.1.28). |
+| Launcher Settings and launch profiles | 🔧 | **Settings…** (or Start on a gamepad) sets sound and volume, resolution, window / borderless / full screen, VSync, the graphics API (Windows) and the test switches before Join. A drop-down beside Join picks Speed test A–G for one Join (all seven work since 0.1.29) and tags the bug report `!bug speed X`. Tested on macOS; not clicked on Windows yet ([#41](https://github.com/tagban/xivlegacy-launcher/pull/41), 0.1.28). |
 
 ## Stability fixes
 
@@ -44,12 +44,9 @@ What works in the XIVLegacy client today, as of **2026-11-19**. "Works" means it
 | Zone-in crash in the sound filter | [#27](https://github.com/tagban/xivlegacy-launcher/pull/27) | 0.1.24 |
 | The game no longer closes at startup when a controller is plugged in (Windows) | [#32](https://github.com/tagban/xivlegacy-launcher/pull/32) | 0.1.24 |
 | The camera no longer stops while you keep running, then swings back and turns you (Windows, Ul'dah near Dural Tharal; confirmed on Windows) | [#39](https://github.com/tagban/xivlegacy-launcher/pull/39) | 0.1.27 |
-| [#40](https://github.com/tagban/xivlegacy-launcher/pull/40) | Release 0.1.27 | 2026-11-18 |
-| [#41](https://github.com/tagban/xivlegacy-launcher/pull/41) | Launcher: a Settings screen (sound, volume, resolution, window mode, VSync, graphics API, test switches) applied at Join, and launch profiles for speed tests A–G that tag the bug report; in 0.1.28 | 2026-11-19 |
-| [#43](https://github.com/tagban/xivlegacy-launcher/pull/43) | Release 0.1.28 | 2026-11-19 |
 | The Monster Mode camera no longer calls into the game for a normal character body | [#38](https://github.com/tagban/xivlegacy-launcher/pull/38) | 0.1.27 |
 
-The last release is **0.1.28** (2026-11-19), for Windows and macOS (notarized): a Settings screen in the launcher and launch profiles for the Windows speed tests (in 0.1.28 only Speed test A and G change anything; the B–F speed changes are still in testing). 0.1.27 fixed the Windows camera: it no longer freezes, swoops back or turns the character when it passes near an NPC on Windows (confirmed on Windows), and the Monster Mode camera no longer calls into the game for player bodies. 0.1.26 fixed the Windows game build (0.1.24 and 0.1.25 failed to link on players' PCs); 0.1.25 added the Monster Points shop window and 0.1.24 the stability fixes above. A Windows speed test build, [0.1.27-speed1](https://github.com/tagban/xivlegacy-launcher/releases/tag/v0.1.27-speed1), is a pre-release for A/B testing and is never offered as an update.
+The last release is **0.1.29** (2026-11-19), for Windows and macOS (notarized): the Windows speed changes ([#31](https://github.com/tagban/xivlegacy-launcher/pull/31)) are on by default, and Speed tests A–G in the launch profile drop-down all work; Windows players' `!bug speed X` reports will tune the defaults. 0.1.28 added a Settings screen in the launcher and launch profiles for the Windows speed tests (in 0.1.28 only Speed test A and G changed anything). 0.1.27 fixed the Windows camera: it no longer freezes, swoops back or turns the character when it passes near an NPC on Windows (confirmed on Windows), and the Monster Mode camera no longer calls into the game for player bodies. 0.1.26 fixed the Windows game build (0.1.24 and 0.1.25 failed to link on players' PCs); 0.1.25 added the Monster Points shop window and 0.1.24 the stability fixes above. A Windows speed test build, [0.1.27-speed1](https://github.com/tagban/xivlegacy-launcher/releases/tag/v0.1.27-speed1), is a pre-release for A/B testing and is never offered as an update.
 
 ## Known issues
 
@@ -61,6 +58,7 @@ The last release is **0.1.28** (2026-11-19), for Windows and macOS (notarized): 
 | Sound clamp ([#27](https://github.com/tagban/xivlegacy-launcher/pull/27)) not yet tried in a release build (0.1.24) | ⬜ |
 | Camera stop fix ([#39](https://github.com/tagban/xivlegacy-launcher/pull/39)) on Windows | ✅ confirmed on Windows in 0.1.27: the camera moves continuously |
 | Launcher Settings screen ([#41](https://github.com/tagban/xivlegacy-launcher/pull/41)) on Windows | ⬜ not clicked on Windows yet (0.1.28) |
+| Windows speed defaults ([#31](https://github.com/tagban/xivlegacy-launcher/pull/31)) | ⬜ waiting for Windows players' speed test reports (0.1.29) |
 
 ## All client changes
 
@@ -96,5 +94,10 @@ The last release is **0.1.28** (2026-11-19), for Windows and macOS (notarized): 
 | [#37](https://github.com/tagban/xivlegacy-launcher/pull/37) | Release 0.1.26 | 2026-11-18 |
 | [#38](https://github.com/tagban/xivlegacy-launcher/pull/38) | Monster Mode camera: no calls into the game for a normal character body; `XIVLEGACY_ACTORLOOKUP=0` switches the camera's actor lookup check off (for testing); in 0.1.27 | 2026-11-18 |
 | [#39](https://github.com/tagban/xivlegacy-launcher/pull/39) | Camera: the "is something locked on?" test uses the same checked lookup as the camera, so the camera no longer gets stuck in lock-on mode with nothing to follow (Windows camera stopping near Dural Tharal); in 0.1.27 | 2026-11-18 |
+| [#40](https://github.com/tagban/xivlegacy-launcher/pull/40) | Release 0.1.27 | 2026-11-18 |
+| [#41](https://github.com/tagban/xivlegacy-launcher/pull/41) | Launcher: a Settings screen (sound, volume, resolution, window mode, VSync, graphics API, test switches) applied at Join, and launch profiles for speed tests A–G that tag the bug report; in 0.1.28 | 2026-11-19 |
+| [#43](https://github.com/tagban/xivlegacy-launcher/pull/43) | Release 0.1.28 | 2026-11-19 |
+| [#31](https://github.com/tagban/xivlegacy-launcher/pull/31) | Windows speed: the game prefers the big-cache cores (Ryzen X3D), models stay on the graphics card, spinning threads nap, waiting threads are woken one at a time; each can be switched off (Speed tests B–F); in 0.1.29 | 2026-11-19 |
+| [#44](https://github.com/tagban/xivlegacy-launcher/pull/44) | Release 0.1.29 | 2026-11-19 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
