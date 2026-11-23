@@ -107,5 +107,6 @@ The last release is **0.1.32** (2026-11-21), for Windows and macOS (notarized): 
 | [#48](https://github.com/tagban/xivlegacy-launcher/pull/48) | Release 0.1.31 | 2026-11-20 |
 | [#49](https://github.com/tagban/xivlegacy-launcher/pull/49) | Making the game: compilers fit free memory, failed files retried alone (Windows First Join out-of-memory fix); in 0.1.32 | 2026-11-21 |
 | [#50](https://github.com/tagban/xivlegacy-launcher/pull/50) | Release 0.1.32 | 2026-11-21 |
+| [#51](https://github.com/tagban/xivlegacy-launcher/pull/51) | Sign in over HTTPS when the server offers it (server [#383](https://github.com/tagban/xivlegacy-server/pull/383)); plain HTTP only for servers that never offered HTTPS; Secure / Not encrypted next to the server; 3 s connect timeout; for 0.1.33 | 2026-11-23 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
