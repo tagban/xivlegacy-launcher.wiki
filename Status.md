@@ -111,5 +111,6 @@ The last release is **0.1.34** (2026-11-23), for Windows and macOS (notarized): 
 | [#52](https://github.com/tagban/xivlegacy-launcher/pull/52) | Release 0.1.33 | 2026-11-23 |
 | [#53](https://github.com/tagban/xivlegacy-launcher/pull/53) | Fix 13001 lobby TIMEOUT from 0.1.33: the game gets the server's name, not the sign-in URL; the game keeps only the host if handed a URL; in 0.1.34 | 2026-11-23 |
 | [#54](https://github.com/tagban/xivlegacy-launcher/pull/54) | Release 0.1.34 | 2026-11-23 |
+| [#58](https://github.com/tagban/xivlegacy-launcher/pull/58) | Test clients walk themselves to a spot: `walkto` / `walkpath` on the control fifo, fed by the server's route planner (server [#385](https://github.com/tagban/xivlegacy-server/pull/385), `tools/nav`); `rclick`; `XIVLEGACY_LOBBY_PORT` for a second local server; test builds only, not in a release yet | 2026-11-24 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
