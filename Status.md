@@ -119,5 +119,6 @@ The last release is **0.1.35** (2026-11-26), for Windows and macOS (notarized): 
 | [#66](https://github.com/tagban/xivlegacy-launcher/pull/66) | Party list: NPC party members show their HP and MP numbers, not ??? (server [#346](https://github.com/tagban/xivlegacy-server/issues/346), [#439](https://github.com/tagban/xivlegacy-server/pull/439)); `XIVLEGACY_PARTY_NUMBERS=0` turns it off | 2026-11-26 |
 | [#67](https://github.com/tagban/xivlegacy-launcher/pull/67) | Release 0.1.35 | 2026-11-26 |
 | [#68](https://github.com/tagban/xivlegacy-launcher/pull/68) | Windows: a right-click let go before the camera drag's relative mouse mode starts no longer sticks, so the camera stops turning (issue [#65](https://github.com/tagban/xivlegacy-launcher/issues/65)) | 2026-11-26 |
+| [#69](https://github.com/tagban/xivlegacy-launcher/pull/69) | Test client walker: no longer cuts the inside of sharp turns (the ramp at Gridania's Roost south exit, server issue [#458](https://github.com/tagban/xivlegacy-server/issues/458)) | 2026-11-26 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
