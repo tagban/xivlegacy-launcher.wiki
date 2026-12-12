@@ -129,5 +129,6 @@ The last release is **0.1.37** (2026-12-01), for Windows and macOS (notarized): 
 | [#75](https://github.com/tagban/xivlegacy-launcher/pull/75) | Release 0.1.36 | 2026-11-29 |
 | [#77](https://github.com/tagban/xivlegacy-launcher/pull/77) | Texture bind check (hook at 0xC1D4A8, module ABI 8): a material texture whose memory was freed and reused (the LightEnv magic `VETL`) becomes the default texture instead of crashing; logs the handle, sampler and draw (issue [#76](https://github.com/tagban/xivlegacy-launcher/issues/76)) | 2026-11-30 |
 | [#78](https://github.com/tagban/xivlegacy-launcher/pull/78) | Release 0.1.37 | 2026-12-01 |
+| [#81](https://github.com/tagban/xivlegacy-launcher/pull/81) | Test client walker: trusts an actor object's own position block over drawn copies, so it no longer locks onto a copy at an NPC's spot (facing 0.000) after login or a talk (issue [#80](https://github.com/tagban/xivlegacy-launcher/issues/80)); `XIVLEGACY_WALKSCAN=1` lists the candidates; test builds only | 2026-12-12 |
 
 Found a problem? Press Ctrl+F12 in the game, or tell us on the [XIVLegacy Discord](https://discord.gg/D9k3khqvy8).
